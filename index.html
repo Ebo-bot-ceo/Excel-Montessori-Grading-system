@@ -123,10 +123,10 @@ function subPos(c,sub,id){const v={};studs(c).forEach(s=>{const r=calc(s.id,sub)
 function overall(id){let t=0;S.subjects.forEach(b=>{const r=calc(id,b);if(r)t+=r.tot});return t}
 function ovPos(c,id){const v={};studs(c).forEach(s=>v[s.id]=overall(s.id));return ord(rank(v,id))}
 
-const SITE_LOGO='assets/excel-montessori-logo.svg';
+const SITE_LOGO='assets/excel-montessori-badge.png';
 
 function render(){const a=document.getElementById('app');
- if(!user){a.innerHTML=`<div class="lw" style="background-image:url(${LOGOBIG})"><div class="card login"><img class="lg" src="${SITE_LOGO}" alt="Excel Montessori Centre"><h3 style="margin:8px 0;text-align:center">Staff login</h3>
+ if(!user){a.innerHTML=`<div class="lw" style="background-image:url('assets/login-background.jpg')"><div class="card login"><img class="lg" src="${SITE_LOGO}" alt="Excel Montessori Centre"><h3 style="margin:8px 0;text-align:center">Staff login</h3>
  ${S.pw?'':'<p><b>First launch:</b> set a password for the Exceladmin login.</p>'}
  <label>Username</label><input id="u" value="Exceladmin" autocomplete="username">
  <label>${S.pw?'Password':'New password (min 6 characters)'}</label><input id="p" type="password">
