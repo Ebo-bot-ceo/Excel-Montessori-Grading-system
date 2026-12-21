@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Excel Montessori Centre</title>
+  <desc id="desc">Blue Excel Montessori Centre shield logo</desc>
+  <defs>
+    <path id="topArc" d="M 74 270 A 182 182 0 0 1 438 270"/>
+    <linearGradient id="shieldFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1d46a7"/>
+      <stop offset="1" stop-color="#143888"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="512" height="512" rx="256" fill="#09164d"/>
+  <circle cx="256" cy="256" r="246" fill="none" stroke="#080f3a" stroke-width="10"/>
+  <circle cx="256" cy="256" r="218" fill="none" stroke="#163d9a" stroke-width="4"/>
+
+  <text fill="#1f4fbf" stroke="#0a255f" stroke-width="1" font-family="Georgia, 'Times New Roman', serif"
+        font-size="49" font-weight="700" letter-spacing="1">
+    <textPath href="#topArc" startOffset="50%" text-anchor="middle">EXCEL MONTESSORI CENTRE</textPath>
+  </text>
+
+  <path d="M256 128
+           C 302 128 356 132 408 145
+           L 408 286
+           C 408 360 351 407 256 448
+           C 161 407 104 360 104 286
+           L 104 145
+           C 156 132 210 128 256 128Z"
+        fill="url(#shieldFill)" stroke="#d7d7d7" stroke-width="12"/>
+
+  <text x="256" y="238" fill="#ffffff" font-family="Arial, sans-serif"
+        font-size="76" font-weight="800" text-anchor="middle" letter-spacing="5">EXCEL</text>
+  <text x="256" y="272" fill="#ffffff" font-family="Arial, sans-serif"
+        font-size="27" font-weight="800" text-anchor="middle" letter-spacing="1">MONTESSORI CENTRE</text>
+
+  <path d="M256 300 L349 331 L256 362 L163 331Z" fill="#ffffff"/>
+  <path d="M256 292 L344 319 L256 346 L168 319Z" fill="#1f4fbf" stroke="#d8dded" stroke-width="5"/>
+  <path d="M256 318 L256 349" fill="none" stroke="#d8dded" stroke-width="8"/>
+
+  <path d="M200 350 H312 V402 H200Z" fill="#ffffff" opacity=".96"/>
+  <path d="M200 350 C222 365 290 365 312 350 V372 C288 382 224 382 200 372Z" fill="#1f4fbf"/>
+  <path d="M256 378 V402 M216 402 L237 378 M296 402 L275 378" fill="none" stroke="#ffffff" stroke-width="9"/>
+
+  <text x="256" y="428" fill="#ffffff" font-family="Arial, sans-serif"
+        font-size="21" font-weight="700" text-anchor="middle">We Stand For Excellence</text>
+</svg>
