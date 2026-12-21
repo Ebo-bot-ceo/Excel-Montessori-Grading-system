@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Excel Montessori Centre Grading System</title>
-<link rel="icon" type="image/svg+xml" href="assets/excel-montessori-logo.svg">
-<link rel="apple-touch-icon" href="assets/excel-montessori-logo.svg">
+<link rel="icon" type="image/svg+xml" href="assets/excel-montessori-report-logo.svg">
+<link rel="apple-touch-icon" href="assets/excel-montessori-report-logo.svg">
 <meta name="claude:search" content="School grading and report card system for Excel Montessori Centre. Teachers log in, enter SBA and exam scores per subject, and the app computes class score, exam score, totals, WASSCE grades and positions, then prints terminal report cards. Looks like a blue and orange school admin dashboard. Also called a school report card generator.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
@@ -42,7 +42,7 @@ label{display:block;margin:6px 0 2px;color:var(--mut)}
 .lw{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(135deg,#e8732a 0%,#f28b3d 100%)}
 .login{margin:0;width:100%;max-width:400px;box-shadow:0 20px 50px rgba(0,0,0,.3);border-top:5px solid #1f4fbf}
 .login button{width:100%;padding:10px}
-.lg{display:block;width:210px;max-width:70%;margin:0 auto;background:#fff;border-radius:12px;padding:6px}
+.lg{display:block;width:180px;max-width:65%;height:180px;object-fit:contain;margin:-4px auto 8px}
 .hl{width:50px;height:50px;border-radius:50%;background:#fff;padding:3px;object-fit:contain}
 header{box-shadow:0 2px 8px rgba(0,0,0,.2)}header b{font-size:18px;letter-spacing:.5px}
 nav{position:sticky;top:0;z-index:5}
@@ -122,10 +122,10 @@ function subPos(c,sub,id){const v={};studs(c).forEach(s=>{const r=calc(s.id,sub)
 function overall(id){let t=0;S.subjects.forEach(b=>{const r=calc(id,b);if(r)t+=r.tot});return t}
 function ovPos(c,id){const v={};studs(c).forEach(s=>v[s.id]=overall(s.id));return ord(rank(v,id))}
 
-const SITE_LOGO='assets/excel-montessori-badge.png';
+const SITE_LOGO='assets/excel-montessori-report-logo.svg';
 
 function render(){const a=document.getElementById('app');
- if(!user){a.innerHTML=`<div class="lw" style="background-image:url('assets/login-background.jpg')"><div class="card login"><h3 style="margin:8px 0;text-align:center">Staff login</h3>
+ if(!user){a.innerHTML=`<div class="lw" style="background-image:url('assets/login-background.jpg')"><div class="card login"><img class="lg" src="${SITE_LOGO}" alt="Excel Montessori Centre"><h3 style="margin:8px 0;text-align:center">Staff login</h3>
  ${S.pw?'':'<p><b>First launch:</b> set a password for the Exceladmin login.</p>'}
  <label>Username</label><input id="u" value="Exceladmin" autocomplete="username">
  <label>${S.pw?'Password':'New password (min 6 characters)'}</label><input id="p" type="password">
@@ -192,10 +192,10 @@ function card(s){const R=S.rep[s.id]||{};
  const f=(k,w)=>`<input class="ri" value="${esc(R[k]||'')}" onchange="repF('${s.id}','${k}',this.value)" style="${w?'width:'+w+'px;flex:none':''}">`;
  const st=[['Stanza 1','Bake tomorrow’s bread today','Tomorrow may be late','And we are bold in the name of the Lord.'],['Stanza 2','We shall stand with faith and bake','Bake now, tomorrow is now','and we are bold in the name the Lord.'],['Stanza 3','We shall stand with strength and faith','Bake now, tomorrow is now','and we are bold in the name the Lord.']];
  const A=`<div class="spw"><div class="sp"><div class="hf"><div class="an"><div class="stp"></div><div class="tri"></div><h1>SCHOOL’S ANTHEM</h1>${st.map(a=>`<h4>${a[0]}</h4><p>${a[1]}<br>${a[2]}<br>(2x) EMC stands for success<br>${a[3]}</p>`).join('')}</div></div>
- <div class="hf"><div class="cv"><div class="mt">“${esc(S.motto)}”</div><div class="tm">TERMINAL</div><div class="rc">Report Card</div><div class="pb"><div class="pr"><b>NAME:</b><span>${esc(s.name)}</span></div><div class="pr"><b>AGE:</b><span style="flex:.6">${esc(s.age)}</span><b style="margin-left:14px">CLASS:</b><span>${esc(s.cls.toUpperCase())}</span></div></div><div class="ph">☎ ${esc(S.phones)}</div><div class="sl"></div><div class="bl"></div></div></div></div></div>`;
+ <div class="hf"><div class="cv"><img class="cl" src="${SITE_LOGO}" alt="Excel Montessori Centre"><div class="mt">“${esc(S.motto)}”</div><div class="tm">TERMINAL</div><div class="rc">Report Card</div><div class="pb"><div class="pr"><b>NAME:</b><span>${esc(s.name)}</span></div><div class="pr"><b>AGE:</b><span style="flex:.6">${esc(s.age)}</span><b style="margin-left:14px">CLASS:</b><span>${esc(s.cls.toUpperCase())}</span></div></div><div class="ph">☎ ${esc(S.phones)}</div><div class="sl"></div><div class="bl"></div></div></div></div></div>`;
  const rows=S.subjects.map(b=>{const r=calc(s.id,b);if(!r)return `<tr><td class="sj">${esc(b)}</td><td colspan="6" class="mut">Incomplete</td></tr>`;const g=grade(r.tot);return `<tr><td class="sj">${esc(b)}</td><td>${r.cls}</td><td>${r.ex}</td><td><b>${r.tot}</b></td><td><b>${g[1]}</b></td><td>${subPos(s.cls,b,s.id)}</td><td>${g[2]}</td></tr>`}).join('');
  const sg=t=>`<div>${t}</div>`;
- const B=`<div class="spw"><div class="sp"><div class="hf rs"><div class="hd"><div class="nm"><b>${esc(S.school)}</b><i>${esc(S.motto)}</i></div><div class="hr"><b>${esc(S.term)}</b><b>${esc(s.name)} · ${esc(s.cls.toUpperCase())}</b></div></div>
+ const B=`<div class="spw"><div class="sp"><div class="hf rs"><div class="hd"><img src="${SITE_LOGO}" alt="Excel Montessori Centre"><div class="nm"><b>${esc(S.school)}</b><i>${esc(S.motto)}</i></div><div class="hr"><b>${esc(S.term)}</b><b>${esc(s.name)} · ${esc(s.cls.toUpperCase())}</b></div></div>
  <div class="il"><b>THIS YEAR</b><span class="v" style="flex:.7">${esc(S.year)}</span><b>NEXT TERM BEGINS:</b><span class="v">${esc(S.next)}</span></div>
  <div class="il"><b>TERM ENDING:</b><span class="v">${esc(S.end)}</span><b>NO. ON ROLL:</b><span class="v" style="flex:none;width:56px">${studs(s.cls).length}</span></div>
  <table class="rt"><colgroup><col style="width:30%"><col style="width:10%"><col style="width:10%"><col style="width:10.5%"><col style="width:9%"><col style="width:11%"><col style="width:19.5%"></colgroup><tr><th>SUBJECT</th><th>CLASS SCORE 50%</th><th>EXAMS SCORE 50%</th><th>TOTAL SCORE 100%</th><th>GRADE</th><th>POSITION</th><th>REMARKS</th></tr>${rows}<tr class="tr"><td class="sj">TOTAL</td><td></td><td></td><td>${overall(s.id)}</td><td></td><td>${ovPos(s.cls,s.id)}</td><td></td></tr></table>
