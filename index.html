@@ -82,7 +82,6 @@ button:hover{filter:brightness(1.1)}
 .ln{display:flex;gap:6px;align-items:end;margin:8px 0;font-size:13px;font-weight:700}.ln b{white-space:nowrap}
 .ri{flex:1;min-width:0;border:0;border-bottom:1px dotted #333;background:transparent;color:#111;text-align:center;font:700 13px "Segoe UI",Arial,sans-serif;padding:2px 0;border-radius:0}
 .sg{display:flex;gap:44px;margin-top:auto}.sg div{flex:1;border-top:2px solid #111;text-align:center;position:relative;padding-top:6px;font-weight:800;font-size:11px}
-.sg img{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);height:56px}
 .db{position:absolute;inset:22px 22px 22px 14px;border:4px dashed #2a8fe0;border-radius:44px}
 @media print{.spw{width:auto!important;height:auto!important;margin:0!important}.sp{transform:none!important;box-shadow:none;width:1122px;height:792px;page-break-after:always;break-after:page}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}@page{size:A4 landscape;margin:0}}
 header,nav{background:#1f4fbf!important}header{border-bottom:0!important;box-shadow:none!important;padding-bottom:6px}
@@ -124,10 +123,9 @@ function overall(id){let t=0;S.subjects.forEach(b=>{const r=calc(id,b);if(r)t+=r
 function ovPos(c,id){const v={};studs(c).forEach(s=>v[s.id]=overall(s.id));return ord(rank(v,id))}
 
 const SITE_LOGO='assets/excel-montessori-badge.png';
-const REPORT_LOGO='assets/excel-montessori-report-logo.svg';
 
 function render(){const a=document.getElementById('app');
- if(!user){a.innerHTML=`<div class="lw" style="background-image:url('assets/login-background.jpg')"><div class="card login"><img class="lg" src="${SITE_LOGO}" alt="Excel Montessori Centre"><h3 style="margin:8px 0;text-align:center">Staff login</h3>
+ if(!user){a.innerHTML=`<div class="lw" style="background-image:url('assets/login-background.jpg')"><div class="card login"><h3 style="margin:8px 0;text-align:center">Staff login</h3>
  ${S.pw?'':'<p><b>First launch:</b> set a password for the Exceladmin login.</p>'}
  <label>Username</label><input id="u" value="Exceladmin" autocomplete="username">
  <label>${S.pw?'Password':'New password (min 6 characters)'}</label><input id="p" type="password">
@@ -193,16 +191,16 @@ function rep(){const L=studs(cur);
 function card(s){const R=S.rep[s.id]||{};
  const f=(k,w)=>`<input class="ri" value="${esc(R[k]||'')}" onchange="repF('${s.id}','${k}',this.value)" style="${w?'width:'+w+'px;flex:none':''}">`;
  const st=[['Stanza 1','Bake tomorrow’s bread today','Tomorrow may be late','And we are bold in the name of the Lord.'],['Stanza 2','We shall stand with faith and bake','Bake now, tomorrow is now','and we are bold in the name the Lord.'],['Stanza 3','We shall stand with strength and faith','Bake now, tomorrow is now','and we are bold in the name the Lord.']];
- const A=`<div class="spw"><div class="sp"><div class="hf"><div class="an"><div class="stp"></div><div class="tri"></div><img class="wm" src="${REPORT_LOGO}" alt="Excel Montessori Centre"><h1>SCHOOL’S ANTHEM</h1>${st.map(a=>`<h4>${a[0]}</h4><p>${a[1]}<br>${a[2]}<br>(2x) EMC stands for success<br>${a[3]}</p>`).join('')}</div></div>
- <div class="hf"><div class="cv"><img src="${REPORT_LOGO}" class="cl" alt="Excel Montessori Centre"><div class="mt">“${esc(S.motto)}”</div><div class="tm">TERMINAL</div><div class="rc">Report Card</div><div class="pb"><div class="pr"><b>NAME:</b><span>${esc(s.name)}</span></div><div class="pr"><b>AGE:</b><span style="flex:.6">${esc(s.age)}</span><b style="margin-left:14px">CLASS:</b><span>${esc(s.cls.toUpperCase())}</span></div></div><div class="ph">☎ ${esc(S.phones)}</div><div class="sl"></div><div class="bl"></div></div></div></div></div>`;
+ const A=`<div class="spw"><div class="sp"><div class="hf"><div class="an"><div class="stp"></div><div class="tri"></div><h1>SCHOOL’S ANTHEM</h1>${st.map(a=>`<h4>${a[0]}</h4><p>${a[1]}<br>${a[2]}<br>(2x) EMC stands for success<br>${a[3]}</p>`).join('')}</div></div>
+ <div class="hf"><div class="cv"><div class="mt">“${esc(S.motto)}”</div><div class="tm">TERMINAL</div><div class="rc">Report Card</div><div class="pb"><div class="pr"><b>NAME:</b><span>${esc(s.name)}</span></div><div class="pr"><b>AGE:</b><span style="flex:.6">${esc(s.age)}</span><b style="margin-left:14px">CLASS:</b><span>${esc(s.cls.toUpperCase())}</span></div></div><div class="ph">☎ ${esc(S.phones)}</div><div class="sl"></div><div class="bl"></div></div></div></div></div>`;
  const rows=S.subjects.map(b=>{const r=calc(s.id,b);if(!r)return `<tr><td class="sj">${esc(b)}</td><td colspan="6" class="mut">Incomplete</td></tr>`;const g=grade(r.tot);return `<tr><td class="sj">${esc(b)}</td><td>${r.cls}</td><td>${r.ex}</td><td><b>${r.tot}</b></td><td><b>${g[1]}</b></td><td>${subPos(s.cls,b,s.id)}</td><td>${g[2]}</td></tr>`}).join('');
- const sg=(k,t)=>`<div>${S[k]?`<img src="${S[k]}" alt="">`:''}${t}</div>`;
- const B=`<div class="spw"><div class="sp"><div class="hf rs"><div class="hd"><img src="${REPORT_LOGO}" alt="Excel Montessori Centre"><div class="nm"><b>${esc(S.school)}</b><i>${esc(S.motto)}</i></div><div class="hr"><b>${esc(S.term)}</b><b>${esc(s.name)} · ${esc(s.cls.toUpperCase())}</b></div></div>
+ const sg=t=>`<div>${t}</div>`;
+ const B=`<div class="spw"><div class="sp"><div class="hf rs"><div class="hd"><div class="nm"><b>${esc(S.school)}</b><i>${esc(S.motto)}</i></div><div class="hr"><b>${esc(S.term)}</b><b>${esc(s.name)} · ${esc(s.cls.toUpperCase())}</b></div></div>
  <div class="il"><b>THIS YEAR</b><span class="v" style="flex:.7">${esc(S.year)}</span><b>NEXT TERM BEGINS:</b><span class="v">${esc(S.next)}</span></div>
  <div class="il"><b>TERM ENDING:</b><span class="v">${esc(S.end)}</span><b>NO. ON ROLL:</b><span class="v" style="flex:none;width:56px">${studs(s.cls).length}</span></div>
  <table class="rt"><colgroup><col style="width:30%"><col style="width:10%"><col style="width:10%"><col style="width:10.5%"><col style="width:9%"><col style="width:11%"><col style="width:19.5%"></colgroup><tr><th>SUBJECT</th><th>CLASS SCORE 50%</th><th>EXAMS SCORE 50%</th><th>TOTAL SCORE 100%</th><th>GRADE</th><th>POSITION</th><th>REMARKS</th></tr>${rows}<tr class="tr"><td class="sj">TOTAL</td><td></td><td></td><td>${overall(s.id)}</td><td></td><td>${ovPos(s.cls,s.id)}</td><td></td></tr></table>
  <div class="ln"><b>ATTENDANCE</b>${f('att',50)}<b>OUT OF</b>${f('out',50)}<b>PROMOTED TO</b>${f('promo')}</div><div class="ln"><b>CONDUCT</b>${f('conduct')}</div><div class="ln"><b>INTEREST</b>${f('interest')}</div><div class="ln"><b>CLASS TEACHER’S REMARKS</b>${f('remarks')}</div>
- <div class="sg">${sg('sigC','CLASS TEACHER’S SIGNATURE')}${sg('sigH','HEAD TEACHER’S SIGNATURE')}</div></div><div class="hf"><div class="db"></div></div></div></div>`;
+ <div class="sg">${sg('CLASS TEACHER’S SIGNATURE')}${sg('HEAD TEACHER’S SIGNATURE')}</div></div><div class="hf"><div class="db"></div></div></div></div>`;
  return (inc?A:'')+B}
 function repF(id,k,v){(S.rep[id]=S.rep[id]||{})[k]=v;save()}
 
